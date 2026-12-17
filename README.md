@@ -1,0 +1,86 @@
+# worknotes
+
+Local work notes for Claude Code. One note per **work item**, across many repos.
+Save, load, and find by error text or hostname. Plain Markdown, no network, no dependencies.
+
+Claude Code starts every session cold. `worknotes` lets you save what a session
+learned, and load it again in any later session, in any repo.
+
+## Why
+
+- **Per work item, not per repo.** One item can cover many repos, clusters and tickets.
+- **Merge, not append.** A save updates facts, removes wrong ones and avoids
+  duplicates, so notes stay small and cheap to load.
+- **Find by symptom.** `find 502 api.example.com` greps all notes when you
+  don't know yet which item a problem belongs to.
+- **Small reads.** `load` reads only Current state, Next steps and Discoveries first.
+- **Cheap to keep installed.** About 30 tokens per session. The skill itself
+  (about 1.2k tokens) loads only when you run it.
+- **Local and simple.** Plain Markdown files in a folder you choose. No hooks,
+  no background service, no database, no network calls.
+- **You decide what is saved.** Nothing is saved automatically. Claude shows
+  what it will change and waits for your OK.
+
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add 25oclockApp/worknotes
+/plugin install worknotes@worknotes
+```
+
+## Use
+
+| Command | What it does |
+| --- | --- |
+| `/worknotes:wn` | List all items (reads only `INDEX.md`) |
+| `/worknotes:wn <name>` | Save this session into item `<name>` (create or update) |
+| `/worknotes:wn load <name>` | Load one item and show a 3-5 line summary |
+| `/worknotes:wn find <words>` | Find items by error text, hostname, IP, ticket, repo |
+
+Item names are kebab-case, for example `payments-timeout`.
+
+## Files
+
+```
+~/worknotes/
+├── INDEX.md                 # one line per item: goal, repos, keywords
+└── <name>/
+    ├── context.md           # Goal, Environment, Discoveries, Decisions,
+    │                        # Useful commands, Current state, Next steps
+    └── history.md           # dated log + old facts moved out of context.md
+```
+
+`context.md` is kept under about 150 lines. Old facts move to `history.md`,
+which is only read by `find` when nothing matches in `context.md`.
+
+## Settings
+
+- **Notes folder:** `~/worknotes/` by default. To use another folder, set
+  `WORKNOTES_DIR`, for example `export WORKNOTES_DIR="$HOME/notes/work"`.
+  Saves to the default folder are pre-approved. For another folder, Claude
+  asks for permission on each write, or you can allow it in your settings:
+  `"permissions": { "allow": ["Edit(~/notes/work/**)"] }`.
+- **History:** make the notes folder a git repo with no remote
+  (`git init`) to keep every version, fully local.
+
+## Privacy
+
+- Notes are never saved with secrets: the skill tells Claude to leave out
+  tokens, passwords, keys, certificates and kubeconfigs. Check your notes anyway.
+- Files stay on your machine. Like any Claude Code session, the parts Claude
+  reads are sent to the model you use.
+
+## Similar tools
+
+Other memory plugins for Claude Code, if you want automatic capture instead:
+[claude-mem](https://github.com/thedotmack/claude-mem),
+[Remember](https://github.com/Digital-Process-Tools/claude-remember),
+[Recall](https://github.com/raiyanyahya/recall),
+[clerk](https://github.com/vulcanshen/clerk),
+[Casefile](https://github.com/azimov777/casefile).
+
+## License
+
+[MIT](LICENSE)
