@@ -6,7 +6,7 @@ Thank you for your interest in contributing to this project!
 
 Code owners review all pull requests. See [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
-- @niiiixd
+- @25oclockApp/maintainers (the 25 O'clock team)
 
 ## Pull Request Process
 
