@@ -1,7 +1,7 @@
 ---
 name: wn
 description: Work notes — list, find, load or save long-term notes per work item, stored locally as Markdown
-argument-hint: "[<name> | load <name> | find <symptom words>]"
+argument-hint: "[<name> | save | load <name> | find <symptom words>]"
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, Bash(ls:*), Bash(grep:*), Bash(mkdir:*), Bash(date:*), Bash(echo:*), Edit(~/worknotes/**)
 ---
@@ -9,6 +9,8 @@ allowed-tools: Read, Grep, Glob, Bash(ls:*), Bash(grep:*), Bash(mkdir:*), Bash(d
 If the user's CLAUDE.md rules conflict with this file, CLAUDE.md wins.
 
 Notes folder: !`echo "${WORKNOTES_DIR:-$HOME/worknotes}"`
+
+Auto-save: !`echo "${WORKNOTES_AUTOSAVE:-off}"`
 
 Today is !`date +%F`.
 
@@ -54,9 +56,14 @@ Use this when the user troubleshoots and does not know which item is related.
 2. If the item does not exist, show `INDEX.md` and suggest the closest name.
 3. Reply with a 3-5 line summary of Current state and open problems. No more.
 
-## `<name>`: save (create or update)
+## `save` or `<name>`: save (create or update)
 
 Save what this conversation learned into the item.
+
+- `<name>`: save into that item.
+- `save` with no name: save into the item loaded or saved earlier in this
+  conversation. If there is none, ask for the name. Do not guess.
+- `save`, `load` and `find` are not valid item names.
 
 1. If `<notes>/<name>/context.md` does not exist, create it with exactly
    these sections, in this order:
@@ -89,8 +96,12 @@ Save what this conversation learned into the item.
 5. Update `INDEX.md`. Add or refresh exactly one line for the item:
    `- **<name>** — <one-line goal> — repos: <a, b> — keywords: <symptoms, hosts, tickets>`
    Keywords should help `find` later: error strings, hostnames, ticket IDs.
-6. Before writing, show a short summary (max ~8 bullets) of what you will
-   add, change, move or delete. Then **wait for the user's OK** before writing.
+6. Show a short summary (max ~8 bullets) of what you add, change, move or
+   delete.
+   - Auto-save is `off` (default): show it **before** writing, then **wait
+     for the user's OK**.
+   - Auto-save is `on` (any of `on`, `1`, `true`): write at once, with no OK.
+     Show the summary **after** writing. All other rules still apply.
 7. If this conversation learned nothing new for that item, say so and do not
    write.
 
@@ -99,6 +110,7 @@ asks, with this command or in plain words naming the item.
 
 ## Check before you answer
 
+- Save: with auto-save `off`, you waited for the OK. With `on`, you did not.
 - Save: the 7 sections exist, in order, and nothing is duplicated.
 - Save: no secrets (tokens, passwords, keys, certs, kubeconfigs, credential contents).
 - Save: Current state starts with `As of <today's date>`; Next steps is current.

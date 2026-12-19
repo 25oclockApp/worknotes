@@ -18,8 +18,9 @@ learned, and load it again in any later session, in any repo.
   (about 1.2k tokens) loads only when you run it.
 - **Local and simple.** Plain Markdown files in a folder you choose. No hooks,
   no background service, no database, no network calls.
-- **You decide what is saved.** Nothing is saved automatically. Claude shows
-  what it will change and waits for your OK.
+- **You decide what is saved.** Nothing is saved until you run a save command.
+  By default Claude shows what it will change and waits for your OK. You can
+  turn on auto-save to skip the OK (see Settings).
 
 ## Install
 
@@ -36,6 +37,7 @@ In Claude Code:
 | --- | --- |
 | `/worknotes:wn` | List all items (reads only `INDEX.md`) |
 | `/worknotes:wn <name>` | Save this session into item `<name>` (create or update) |
+| `/worknotes:wn save` | Save into the item you loaded or saved earlier in this session |
 | `/worknotes:wn load <name>` | Load one item and show a 3-5 line summary |
 | `/worknotes:wn find <words>` | Find items by error text, hostname, IP, ticket, repo |
 
@@ -62,6 +64,10 @@ which is only read by `find` when nothing matches in `context.md`.
   Saves to the default folder are pre-approved. For another folder, Claude
   asks for permission on each write, or you can allow it in your settings:
   `"permissions": { "allow": ["Edit(~/notes/work/**)"] }`.
+- **Auto-save:** off by default. Set `WORKNOTES_AUTOSAVE=on` (for example
+  `export WORKNOTES_AUTOSAVE=on`) to skip the final OK. `wn save` and
+  `wn <name>` then update `context.md`, `history.md` and `INDEX.md` at once, and
+  show the summary after. Secrets are still never saved.
 - **History:** make the notes folder a git repo with no remote
   (`git init`) to keep every version, fully local.
 
@@ -71,15 +77,6 @@ which is only read by `find` when nothing matches in `context.md`.
   tokens, passwords, keys, certificates and kubeconfigs. Check your notes anyway.
 - Files stay on your machine. Like any Claude Code session, the parts Claude
   reads are sent to the model you use.
-
-## Similar tools
-
-Other memory plugins for Claude Code, if you want automatic capture instead:
-[claude-mem](https://github.com/thedotmack/claude-mem),
-[Remember](https://github.com/Digital-Process-Tools/claude-remember),
-[Recall](https://github.com/raiyanyahya/recall),
-[clerk](https://github.com/vulcanshen/clerk),
-[Casefile](https://github.com/azimov777/casefile).
 
 ## License
 
