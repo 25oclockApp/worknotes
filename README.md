@@ -38,6 +38,7 @@ In Claude Code:
 | `/worknotes:wn` | List all items (reads only `INDEX.md`) |
 | `/worknotes:wn <name>` | Save this session into item `<name>` (create or update) |
 | `/worknotes:wn save` | Save into the item you loaded or saved earlier in this session |
+| `/worknotes:wn refresh history <name>` | Clean `history.md`: merge and remove duplicate lines |
 | `/worknotes:wn load <name>` | Load one item and show a 3-5 line summary |
 | `/worknotes:wn find <words>` | Find items by error text, hostname, IP, ticket, repo |
 
