@@ -7,6 +7,7 @@
   },
   "homepage": "https://github.com/25oclockApp/worknotes",
   "repository": "https://github.com/25oclockApp/worknotes",
+  "supportUrl": "https://github.com/25oclockApp/worknotes/issues",
   "license": "MIT",
   "keywords": ["memory", "context", "notes", "local-first", "markdown", "productivity", "devops"]
 }

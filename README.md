@@ -19,7 +19,7 @@ learned, and load it again in any later session, in any repo.
   don't know yet which item a problem belongs to.
 - **Small reads.** `load` reads only Current state, Next steps and Discoveries first.
 - **Cheap to keep installed.** About 30 tokens per session. The skill itself
-  (about 1.2k tokens) loads only when you run it.
+  (about 1.7k tokens) loads only when you run it.
 - **Local and simple.** Plain Markdown files in a folder you choose. No hooks,
   no background service, no database, no network calls.
 - **You decide what is saved.** Nothing is saved until you run a save command.
@@ -27,6 +27,9 @@ learned, and load it again in any later session, in any repo.
   turn on auto-save to skip the OK (see Settings).
 
 ## Install
+
+`worknotes` is made for **Claude Code on your computer**. In Claude chat, files may
+not be kept, so notes can be lost.
 
 In Claude Code:
 
@@ -82,6 +85,17 @@ which is only read by `find` when nothing matches in `context.md`.
   tokens, passwords, keys, certificates and kubeconfigs. Check your notes anyway.
 - Files stay on your machine. Like any Claude Code session, the parts Claude
   reads are sent to the model you use.
+
+## Help
+
+- **The command does not show up after install:** run `/reload-plugins`, or
+  restart Claude Code.
+- **The list is empty, but you have notes:** check that `WORKNOTES_DIR` has the
+  same value in every terminal.
+- **Claude asks for permission on every save:** this happens with your own notes
+  folder. See [Settings](#settings).
+- **Questions and bugs:** [open an issue](https://github.com/25oclockApp/worknotes/issues).
+- **Security problems:** do not open an issue. See [SECURITY.md](SECURITY.md).
 
 ## License
 
