@@ -79,6 +79,7 @@ Every pull request runs these checks (`.github/workflows/ci.yml`). Fix any red c
 - **Repo checks:** manifests are valid JSON, `SKILL.md` stays under 160 lines, no secrets in files.
 - **Markdown lint:** run `npx markdownlint-cli2 "**/*.md"` to check locally.
 - **PR title:** must be a Conventional Commit, for example `fix(skill): handle empty INDEX`.
+
 ## License
 
 By contributing, you agree that your work is licensed under the [MIT License](LICENSE).
