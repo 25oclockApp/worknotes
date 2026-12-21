@@ -23,3 +23,4 @@ A Claude Code plugin. It keeps local Markdown notes per work item.
 - Keep it local: no network calls, no hooks, no background service.
 - The skill must never save secrets (tokens, passwords, keys, certs, kubeconfigs).
 - When you change a command or setting in `SKILL.md`, update `README.md` too.
+- Pin every GitHub Action to a full commit SHA with a version comment. Updates come only as Dependabot PRs. Never auto-merge them.

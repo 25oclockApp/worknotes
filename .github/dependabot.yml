@@ -1,3 +1,5 @@
+# Dependabot only opens pull requests. It never merges them.
+# Actions are pinned to commit SHAs, so each update is reviewed by a person.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -6,3 +8,4 @@ updates:
       interval: weekly
     commit-message:
       prefix: "ci"
+    open-pull-requests-limit: 5
