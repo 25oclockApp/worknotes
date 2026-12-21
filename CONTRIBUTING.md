@@ -1,34 +1,40 @@
 # Contributing to worknotes
 
-Thank you for your interest in contributing to this project!
+Thank you for your interest in contributing! This is an open source project
+by [25 O'clock](https://github.com/25oclockApp). Everyone is welcome to help.
+
+## Ways to help
+
+- **Report a bug.** Open an issue. Say what you did, what you expected, and what happened.
+- **Suggest a feature.** Open an issue first, before you write code. We keep the plugin small on purpose.
+- **Send a pull request.** Fixes, docs and small improvements are welcome.
 
 ## Code Owners
 
-Code owners review all pull requests. See [`.github/CODEOWNERS`](.github/CODEOWNERS).
-
-- @25oclockApp/maintainers (the 25 O'clock team)
+The `@25oclockApp/maintainers` team owns this repository and reviews all pull
+requests. See [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## Pull Request Process
 
-1. **Fork the repository** (if you are an external contributor).
+1. **Fork the repository.** Clone your fork.
 2. **Create a branch** from `main`:
    ```bash
    git checkout -b feat/your-change
    ```
-3. **Make your changes.** Commit with [Conventional Commits](https://www.conventionalcommits.org/):
+3. **Make your changes.** Keep each pull request small and about one thing.
+4. **Commit** with [Conventional Commits](https://www.conventionalcommits.org/):
    `type(scope): summary`, for example `feat(skill): add refresh history mode`.
-4. **Check the plugin:**
+5. **Check the plugin:**
    ```bash
    claude plugin validate .
    ```
-5. **Push your branch:**
+6. **Push to your fork:**
    ```bash
    git push origin feat/your-change
    ```
-6. **Open a pull request** against `main`.
-7. **Wait for review** from the code owners.
-8. **Address feedback** if changes are requested.
-9. **Merge** once approved (at least 1 approval from a code owner).
+7. **Open a pull request** against `main`. Say what changed and why.
+8. **Wait for review** from the maintainers. Reply to feedback and push fixes.
+9. **Merge** happens once a maintainer approves. You can't approve your own pull request.
 
 ## Branch Protection
 
@@ -43,8 +49,16 @@ The `main` branch is protected:
 
 - Write in simple English: short sentences, common words.
 - Keep `skills/wn/SKILL.md` small. It loads into context every time the skill runs.
-- Never put secrets in the skill, the README or the examples.
 - Keep the plugin local: no network calls, no hooks, no background service.
+- When you change a command or setting in `SKILL.md`, update `README.md` too.
+
+## Privacy and secrets
+
+This repository is public. Everything you push can be read by anyone.
+
+- Never commit secrets: tokens, passwords, API keys, certificates, kubeconfigs.
+- Never commit real notes, hostnames, IPs or ticket data from your own work. Use fake examples such as `api.example.com`.
+- If you commit a secret by mistake, tell the maintainers at once and revoke it. Deleting the commit is not enough.
 
 ## Testing
 
@@ -55,6 +69,10 @@ The `main` branch is protected:
    ```
    Then run `/worknotes:wn`.
 
+## License
+
+By contributing, you agree that your work is licensed under the [MIT License](LICENSE).
+
 ## Questions?
 
-Open an issue or ask the code owners.
+Open an issue. A maintainer will answer.
