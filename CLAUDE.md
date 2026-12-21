@@ -17,7 +17,6 @@ A Claude Code plugin. It keeps local Markdown notes per work item.
 ## Rules
 
 - Commits use Conventional Commits: `type(scope): summary`.
-- End commits with the Claude co-author line.
 - Work on a branch. Open a PR against `main`. Never push to `main`.
 - Write in simple English: short sentences, common words.
 - Keep the skill small. It costs tokens every time it runs.
