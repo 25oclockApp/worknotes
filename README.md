@@ -6,6 +6,10 @@ Save, load, and find by error text or hostname. Plain Markdown, no network, no d
 Claude Code starts every session cold. `worknotes` lets you save what a session
 learned, and load it again in any later session, in any repo.
 
+![Example: save notes in payments-api, then find them from gateway-config with the words 502 and api.example.com](assets/demo.gif)
+
+*Example session with made-up data. Real output can look a little different.*
+
 ## Why
 
 - **Per work item, not per repo.** One item can cover many repos, clusters and tickets.
