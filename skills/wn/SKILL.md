@@ -1,7 +1,7 @@
 ---
 name: wn
 description: Work notes — list, find, load or save long-term notes per work item, stored locally as Markdown
-argument-hint: "[<name> | load <name> | find <symptom words>]"
+argument-hint: "[<name> | save | refresh history <name> | load <name> | find <symptom words>]"
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, Bash(ls:*), Bash(grep:*), Bash(mkdir:*), Bash(date:*), Bash(echo:*), Edit(~/worknotes/**)
 ---
@@ -9,6 +9,8 @@ allowed-tools: Read, Grep, Glob, Bash(ls:*), Bash(grep:*), Bash(mkdir:*), Bash(d
 If the user's CLAUDE.md rules conflict with this file, CLAUDE.md wins.
 
 Notes folder: !`echo "${WORKNOTES_DIR:-$HOME/worknotes}"`
+
+Auto-save: !`echo "${WORKNOTES_AUTOSAVE:-off}"`
 
 Today is !`date +%F`.
 
@@ -21,7 +23,8 @@ Below, `<notes>` means the notes folder above. Create the folder and
   for old facts and a dated log. `<notes>/INDEX.md` has one line per item.
 - Never create work-memory files anywhere else. Never put work facts in the
   built-in project memory.
-- Never read `history.md` unless the user asks, or `find` needs it (see below).
+- Never read `history.md` unless the user asks, or `find` or `refresh history`
+  needs it (see below).
 
 Arguments from the user: `$ARGUMENTS`
 
@@ -54,9 +57,14 @@ Use this when the user troubleshoots and does not know which item is related.
 2. If the item does not exist, show `INDEX.md` and suggest the closest name.
 3. Reply with a 3-5 line summary of Current state and open problems. No more.
 
-## `<name>`: save (create or update)
+## `save` or `<name>`: save (create or update)
 
 Save what this conversation learned into the item.
+
+- `<name>`: save into that item.
+- `save` with no name: save into the item loaded or saved earlier in this
+  conversation. If there is none, ask for the name. Do not guess.
+- `save`, `load`, `find` and `refresh` are not valid item names.
 
 1. If `<notes>/<name>/context.md` does not exist, create it with exactly
    these sections, in this order:
@@ -89,20 +97,44 @@ Save what this conversation learned into the item.
 5. Update `INDEX.md`. Add or refresh exactly one line for the item:
    `- **<name>** — <one-line goal> — repos: <a, b> — keywords: <symptoms, hosts, tickets>`
    Keywords should help `find` later: error strings, hostnames, ticket IDs.
-6. Before writing, show a short summary (max ~8 bullets) of what you will
-   add, change, move or delete. Then **wait for the user's OK** before writing.
+6. Show a short summary (max ~8 bullets) of what you add, change, move or
+   delete.
+   - Auto-save is `off` (default): show it **before** writing, then **wait
+     for the user's OK**.
+   - Auto-save is `on` (any of `on`, `1`, `true`): write at once, with no OK.
+     Show the summary **after** writing. All other rules still apply.
 7. If this conversation learned nothing new for that item, say so and do not
    write.
 
 Use kebab-case names. Do not create, rename or delete an item unless the user
 asks, with this command or in plain words naming the item.
 
+## `refresh history <name>`: clean one item's history
+
+Use this when `history.md` has grown long or messy.
+
+1. Read `<notes>/<name>/history.md` fully. If the item does not exist, show
+   `INDEX.md` and suggest the closest name.
+2. Rewrite it, keeping the same two sections (`## Log`, `## Moved from context.md`):
+   - Merge log lines for the same day or the same change into one line.
+   - Remove exact duplicates and facts that are now wrong or already in
+     `context.md`.
+   - Keep dates and the order (oldest first). Keep every fact that could
+     still help a later `find`: error text, hostnames, ticket IDs, causes.
+   - Never add secrets. Do not touch `context.md` or `INDEX.md`.
+3. Add one log line: `- <today's date> — history refreshed (<N> lines to <M>)`.
+4. Same OK rule as save: auto-save `off` means show the summary (lines
+   merged, lines removed) and wait for the OK before writing. `on` means
+   write at once and show the summary after.
+
 ## Check before you answer
 
+- Save: with auto-save `off`, you waited for the OK. With `on`, you did not.
 - Save: the 7 sections exist, in order, and nothing is duplicated.
 - Save: no secrets (tokens, passwords, keys, certs, kubeconfigs, credential contents).
 - Save: Current state starts with `As of <today's date>`; Next steps is current.
 - Save: `context.md` is under ~150 lines, and one dated line was added to `history.md`.
 - Save: the item's line in `INDEX.md` is added or refreshed.
+- Refresh: only `history.md` changed, no useful fact was lost, one log line added.
 - Any mode: nothing was written to built-in project memory or outside `<notes>`.
 - Find/load: only the needed sections were read, not whole files.
