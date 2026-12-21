@@ -26,7 +26,7 @@ learned, and load it again in any later session, in any repo.
 
 In Claude Code:
 
-```
+```text
 /plugin marketplace add 25oclockApp/worknotes
 /plugin install worknotes@worknotes
 ```
@@ -46,7 +46,7 @@ Item names are kebab-case, for example `payments-timeout`.
 
 ## Files
 
-```
+```text
 ~/worknotes/
 ├── INDEX.md                 # one line per item: goal, repos, keywords
 └── <name>/

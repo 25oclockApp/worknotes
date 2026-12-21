@@ -64,10 +64,21 @@ This repository is public. Everything you push can be read by anyone.
 
 1. Run `claude plugin validate .` and make sure it passes.
 2. Try your change in a real session:
+
    ```bash
    claude --plugin-dir .
    ```
+
    Then run `/worknotes:wn`.
+
+## Automatic checks
+
+Every pull request runs these checks (`.github/workflows/ci.yml`). Fix any red check before review.
+
+- **Validate plugin:** `claude plugin validate .`
+- **Repo checks:** manifests are valid JSON, `SKILL.md` stays under 160 lines, no secrets in files.
+- **Markdown lint:** run `npx markdownlint-cli2 "**/*.md"` to check locally.
+- **PR title:** must be a Conventional Commit, for example `fix(skill): handle empty INDEX`.
 
 ## License
 
