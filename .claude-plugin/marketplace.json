@@ -1,0 +1,14 @@
+{
+  "name": "worknotes",
+  "owner": {
+    "name": "25 O'clock"
+  },
+  "description": "The worknotes plugin: local, per work item notes for Claude Code.",
+  "plugins": [
+    {
+      "name": "worknotes",
+      "source": "./",
+      "description": "Local work notes for Claude Code. One note per work item, across many repos. Save, load, and find by error text or hostname."
+    }
+  ]
+}

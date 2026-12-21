@@ -1,0 +1,12 @@
+{
+  "name": "worknotes",
+  "version": "0.1.0",
+  "description": "Local work notes for Claude Code. One note per work item, across many repos. Save, load, and find by error text or hostname. Plain Markdown, no network, no dependencies.",
+  "author": {
+    "name": "25 O'clock"
+  },
+  "homepage": "https://github.com/25oclockApp/worknotes",
+  "repository": "https://github.com/25oclockApp/worknotes",
+  "license": "MIT",
+  "keywords": ["memory", "context", "notes", "local-first", "markdown", "productivity", "devops"]
+}
