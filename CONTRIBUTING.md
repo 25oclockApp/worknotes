@@ -26,7 +26,7 @@ requests. See [`.github/CODEOWNERS`](.github/CODEOWNERS).
    `type(scope): summary`, for example `feat(skill): add refresh history mode`.
 5. **Check the plugin:**
    ```bash
-   claude plugin validate .
+   claude plugin validate . && claude plugin validate --profile directory plugins/worknotes
    ```
 6. **Push to your fork:**
    ```bash
@@ -48,9 +48,9 @@ The `main` branch is protected:
 ## Code Style
 
 - Write in simple English: short sentences, common words.
-- Keep `skills/wn/SKILL.md` small. It loads into context every time the skill runs.
+- Keep `plugins/worknotes/skills/wn/SKILL.md` small. It loads into context every time the skill runs.
 - Keep the plugin local: no network calls, no hooks, no background service.
-- When you change a command or setting in `SKILL.md`, update `README.md` too.
+- When you change a command or setting in `SKILL.md`, update `plugins/worknotes/README.md` too.
 
 ## Privacy and secrets
 
@@ -62,11 +62,11 @@ This repository is public. Everything you push can be read by anyone.
 
 ## Testing
 
-1. Run `claude plugin validate .` and make sure it passes.
+1. Run `claude plugin validate . && claude plugin validate --profile directory plugins/worknotes` and make sure it passes.
 2. Try your change in a real session:
 
    ```bash
-   claude --plugin-dir .
+   claude --plugin-dir plugins/worknotes
    ```
 
    Then run `/worknotes:wn`.
@@ -75,7 +75,7 @@ This repository is public. Everything you push can be read by anyone.
 
 Every pull request runs these checks (`.github/workflows/ci.yml`). Fix any red check before review.
 
-- **Validate plugin:** `claude plugin validate .`
+- **Validate plugin:** `claude plugin validate . && claude plugin validate --profile directory plugins/worknotes`
 - **Repo checks:** manifests are valid JSON, `SKILL.md` stays under 160 lines, no secrets in files.
 - **Markdown lint:** run `npx markdownlint-cli2 "**/*.md"` to check locally.
 - **PR title:** must be a Conventional Commit, for example `fix(skill): handle empty INDEX`.

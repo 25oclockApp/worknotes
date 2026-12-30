@@ -8,8 +8,8 @@
 
 ## Checks
 
-- [ ] `claude plugin validate .` passes
-- [ ] Tried it with `claude --plugin-dir .`
-- [ ] Updated `README.md` if a command or setting changed
+- [ ] `claude plugin validate .` and `claude plugin validate --profile directory plugins/worknotes` pass
+- [ ] Tried it with `claude --plugin-dir plugins/worknotes`
+- [ ] Updated `plugins/worknotes/README.md` if a command or setting changed
 - [ ] Commits use Conventional Commits: `type(scope): summary`
 - [ ] No secrets or real work data (use fake examples like `api.example.com`)

@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "worknotes",
-      "source": "./",
+      "source": "./plugins/worknotes",
       "description": "Local work notes for Claude Code. One note per work item, across many repos. Save, load, and find by error text or hostname."
     }
   ]

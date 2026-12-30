@@ -1,0 +1,35 @@
+{
+  "name": "worknotes",
+  "version": "0.2.0",
+  "description": "Local work notes for Claude Code. One note per work item, across many repos. Save, load, and find by error text or hostname. Plain Markdown, no network, no dependencies.",
+  "author": {
+    "name": "25 O'clock"
+  },
+  "homepage": "https://github.com/25oclockApp/worknotes",
+  "repository": "https://github.com/25oclockApp/worknotes",
+  "supportUrl": "https://github.com/25oclockApp/worknotes/issues",
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "context",
+    "notes",
+    "local-first",
+    "markdown",
+    "productivity",
+    "devops"
+  ],
+  "userConfig": {
+    "notes_dir": {
+      "type": "directory",
+      "title": "Notes folder",
+      "description": "Folder for your work notes.",
+      "default": "~/worknotes"
+    },
+    "autosave": {
+      "type": "boolean",
+      "title": "Auto-save",
+      "description": "Save without asking for your OK first. Secrets are still never saved.",
+      "default": false
+    }
+  }
+}

@@ -22,6 +22,6 @@ labels: bug
 - Claude Code version:
 - worknotes version:
 - OS:
-- `WORKNOTES_AUTOSAVE` value (on or off):
+- Auto-save setting in `/config` (on or off):
 
 <!-- Do not paste secrets or real work notes. Use fake examples. -->

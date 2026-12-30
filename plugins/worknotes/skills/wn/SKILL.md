@@ -3,19 +3,20 @@ name: wn
 description: Work notes — list, find, load or save long-term notes per work item, stored locally as Markdown
 argument-hint: "[<name> | save | refresh history <name> | load <name> | find <symptom words>]"
 disable-model-invocation: true
-allowed-tools: Read, Grep, Glob, Bash(ls:*), Bash(grep:*), Bash(mkdir:*), Bash(date:*), Bash(echo:*), Edit(~/worknotes/**)
+allowed-tools: Read, Grep, Glob
 ---
 
 If the user's CLAUDE.md rules conflict with this file, CLAUDE.md wins.
 
-Notes folder: !`echo "${WORKNOTES_DIR:-$HOME/worknotes}"`
+Notes folder: ${user_config.notes_dir}/ (a leading `~` means the home folder).
 
-Auto-save: !`echo "${WORKNOTES_AUTOSAVE:-off}"`
+Auto-save: ${user_config.autosave}
 
-Today is !`date +%F`.
+For today's date, use the date from your context, as YYYY-MM-DD.
 
-Below, `<notes>` means the notes folder above. Create the folder and
-`<notes>/INDEX.md` if they are missing.
+Below, `<notes>` means the notes folder above. Use the Glob, Grep and Read
+tools to look at notes. Use Write and Edit to change them; Write creates
+missing folders. If `<notes>/INDEX.md` is missing, create it on the first save.
 
 - A work item is a piece of work, not a repo. One item can cover many repos,
   clusters and tickets.
@@ -99,9 +100,9 @@ Save what this conversation learned into the item.
    Keywords should help `find` later: error strings, hostnames, ticket IDs.
 6. Show a short summary (max ~8 bullets) of what you add, change, move or
    delete.
-   - Auto-save is `off` (default): show it **before** writing, then **wait
+   - Auto-save is `false` (default): show it **before** writing, then **wait
      for the user's OK**.
-   - Auto-save is `on` (any of `on`, `1`, `true`): write at once, with no OK.
+   - Auto-save is `true`: write at once, with no OK.
      Show the summary **after** writing. All other rules still apply.
 7. If this conversation learned nothing new for that item, say so and do not
    write.
@@ -123,13 +124,13 @@ Use this when `history.md` has grown long or messy.
      still help a later `find`: error text, hostnames, ticket IDs, causes.
    - Never add secrets. Do not touch `context.md` or `INDEX.md`.
 3. Add one log line: `- <today's date> — history refreshed (<N> lines to <M>)`.
-4. Same OK rule as save: auto-save `off` means show the summary (lines
-   merged, lines removed) and wait for the OK before writing. `on` means
+4. Same OK rule as save: auto-save `false` means show the summary (lines
+   merged, lines removed) and wait for the OK before writing. `true` means
    write at once and show the summary after.
 
 ## Check before you answer
 
-- Save: with auto-save `off`, you waited for the OK. With `on`, you did not.
+- Save: with auto-save `false`, you waited for the OK. With `true`, you did not.
 - Save: the 7 sections exist, in order, and nothing is duplicated.
 - Save: no secrets (tokens, passwords, keys, certs, kubeconfigs, credential contents).
 - Save: Current state starts with `As of <today's date>`; Next steps is current.
